@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help on Drive - 24/7 Vehicle Roadside Assistance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🚗</div>
+        <span>Help on Drive</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link ">Dashboard</a></li>
+        <li><a href="assistance.html" class="nav-link ">Roadside Assistance</a></li>
+        <li><a href="tracking.html" class="nav-link ">Live Tracking</a></li>
+        <li><a href="history.html" class="nav-link ">History & Billing</a></li>
+        <li><a href="register.html" class="nav-link ">Register / Join</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <!-- Hero Section (Split View with Photography) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      
+      <!-- Left Column: Copy & Actions -->
+      <div>
+        <div class="hero-pill">
+          <span>⚡ 15-Minute Highway Emergency Response Guaranteed</span>
+        </div>
+        <h1 class="hero-title">
+          Stranded on the Road? <br>
+          <span>Help on Drive</span> Dispatches Help Instantly.
+        </h1>
+        <p class="hero-sub">
+          India's most dependable 24/7 network for on-demand roadside mechanical breakdown, flatbed hydraulic towing, and on-spot emergency repairs.
+        </p>
+
+        <div class="hero-actions">
+          <a href="assistance.html" class="btn btn-primary" style="padding: 0.9rem 1.85rem; font-size: 0.95rem;">
+            <span>🔧 Request Assistance Now</span>
+          </a>
+          <a href="tracking.html" class="btn btn-outline" style="padding: 0.9rem 1.6rem; font-size: 0.95rem;">
+            <span>📡 Live Tracking Console</span>
+          </a>
+        </div>
+
+        <!-- Trust Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>15,000+</h4>
+            <p>Rescues Completed</p>
+          </div>
+          <div class="stat-item">
+            <h4>15 Mins</h4>
+            <p>Average Arrival Time</p>
+          </div>
+          <div class="stat-item">
+            <h4>4.9 ★</h4>
+            <p>Customer Satisfaction</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Visual Media Card -->
+      <div class="hero-media-wrapper">
+        <img 
+          src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=900&q=80" 
+          alt="Roadside Assistance Rescue" 
+          class="hero-main-img"
+        >
+
+        <!-- Floating Live Telemetry Badge -->
+        <div class="floating-telemetry-card">
+          <div style="width: 2.75rem; height: 2.75rem; border-radius: 12px; background: rgba(249, 115, 22, 0.2); border: 1px solid #f97316; display: flex; align-items: center; justify-content: center; font-size: 1.35rem;">
+            🚗
+          </div>
+          <div>
+            <div style="font-size: 0.65rem; color: #94a3b8; font-weight: 800; text-transform: uppercase;">Real-Time GPS Radar</div>
+            <div style="font-size: 0.95rem; font-weight: 900; color: #fff;">Mechanic En-Route</div>
+            <div style="font-size: 0.7rem; color: #10b981; font-weight: bold;">● 1.8 km away (ETA: 4 mins)</div>
+          </div>
+        </div>
+
+        <!-- Floating Quality Badge -->
+        <div class="floating-badge-top">
+          <span style="font-size: 1.25rem;">🛡️</span>
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 900; color: #0f172a;">100% Verified</div>
+            <div style="font-size: 0.65rem; color: #64748b;">Background Checked</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Core Services Grid with High-Res Photography -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span style="font-size:0.75rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Our Certified Services</span>
+        <h2>Emergency Vehicle Assistance</h2>
+        <p>Certified mobile mechanics and flatbed tow trucks dispatched right to your exact breakdown location.</p>
+      </div>
+
+      <div class="cards-grid">
+        
+        <!-- Service 1: Puncture Repair -->
+        <div class="service-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=600&q=80" alt="Tyre Puncture Repair">
+            <div class="service-time-pill">⚡ 15-20 Min Arrival</div>
+            <div class="service-icon-badge">🛞</div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Flat Tyre / Puncture Repair</h3>
+            <p class="service-desc">On-spot tubeless puncture plugging, valve replacement, and hydraulic spare wheel mounting for all cars & SUVs.</p>
+            <div class="service-footer">
+              <div class="price-box">
+                <span class="price-sub">Starting From</span>
+                <span class="price-main">₹199</span>
+              </div>
+              <a href="assistance.html?service=puncture" class="btn btn-primary btn-sm">Book Fix →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2: Battery Jumpstart -->
+        <div class="service-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?w=600&q=80" alt="Battery Jumpstart">
+            <div class="service-time-pill">⚡ 15-20 Min Arrival</div>
+            <div class="service-icon-badge">⚡</div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Battery Jumpstart & Health</h3>
+            <p class="service-desc">Heavy-duty 12V terminal jumper cables, digital alternator output test, and battery revitalization right on the highway.</p>
+            <div class="service-footer">
+              <div class="price-box">
+                <span class="price-sub">Starting From</span>
+                <span class="price-main">₹349</span>
+              </div>
+              <a href="assistance.html?service=battery" class="btn btn-primary btn-sm">Book Fix →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4: Flatbed Towing -->
+        <div class="service-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80" alt="Flatbed Tow Truck">
+            <div class="service-time-pill">⚡ 25 Min Arrival</div>
+            <div class="service-icon-badge">🚛</div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Hydraulic Flatbed Towing</h3>
+            <p class="service-desc">Zero-damage full carrier towing for accidental, transmission failure, or complete engine breakdown to authorized service centers.</p>
+            <div class="service-footer">
+              <div class="price-box">
+                <span class="price-sub">Starting From</span>
+                <span class="price-main">₹799</span>
+              </div>
+              <a href="assistance.html?service=towing" class="btn btn-primary btn-sm">Book Fix →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 5: Key Lockout -->
+        <div class="service-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80" alt="Key Lockout Recovery">
+            <div class="service-time-pill">⚡ 20 Min Arrival</div>
+            <div class="service-icon-badge">🔑</div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Vehicle Key Lockout Recovery</h3>
+            <p class="service-desc">Keys locked inside the cabin or boot? Specialized non-damaging air-wedge tools safely unlock your door in minutes.</p>
+            <div class="service-footer">
+              <div class="price-box">
+                <span class="price-sub">Starting From</span>
+                <span class="price-main">₹449</span>
+              </div>
+              <a href="assistance.html?service=lockout" class="btn btn-primary btn-sm">Book Fix →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 6: Minor On-Spot Repair -->
+        <div class="service-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt="Minor Mechanical Repairs">
+            <div class="service-time-pill">⚡ 20 Min Arrival</div>
+            <div class="service-icon-badge">🔧</div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Minor On-Spot Engine Repair</h3>
+            <p class="service-desc">Radiator coolant leakage, fan belt snap, blown fuse replacement, or brake pad servicing by master certified technicians.</p>
+            <div class="service-footer">
+              <div class="price-box">
+                <span class="price-sub">Starting From</span>
+                <span class="price-main">₹499</span>
+              </div>
+              <a href="assistance.html?service=repair" class="btn btn-primary btn-sm">Book Fix →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (3-Step Visual Process) -->
+  <section class="section" style="background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-head">
+        <span style="font-size:0.75rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Frictionless Experience</span>
+        <h2>How Help on Drive Works</h2>
+        <p>Three straightforward steps from stranded distress to fully resolved journey.</p>
+      </div>
+
+      <div class="process-grid">
+        
+        <!-- Step 1 -->
+        <div class="process-card">
+          <div class="process-num">1</div>
+          <div class="process-icon">📱</div>
+          <h3 class="process-title">1. Request in 30 Seconds</h3>
+          <p class="process-desc">Choose your breakdown service. Pick your car with 1 click or use quick add test vehicle.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-card">
+          <div class="process-num">2</div>
+          <div class="process-icon">📍</div>
+          <h3 class="process-title">2. Real-Time Leaflet GPS</h3>
+          <p class="process-desc">Watch the assigned certified mechanic or tow truck move towards you on live interactive radar with realistic ETA.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-card">
+          <div class="process-num">3</div>
+          <div class="process-icon">🧾</div>
+          <h3 class="process-title">3. GST Invoice & Feedback</h3>
+          <p class="process-desc">Service completed! Review transparent GST tax invoice, settle via UPI/Card, and rate your specialist with 1 tap.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Customer Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span style="font-size:0.75rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.06em;">Verified Feedback</span>
+        <h2>Loved by 15,000+ Highway Commuters</h2>
+        <p>Real experiences from drivers and families rescued across Indian expressways.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "Had a front tyre burst on Demo highway corridor at 11 PM. Triggered Help on Drive SOS; within 18 minutes a demo mechanic arrived with a hydraulic jack. Incredible response time!"
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Amit R." class="author-avatar">
+            <div>
+              <div class="author-name">Amit Roy</div>
+              <div class="author-role">Hyundai Creta • Demo highway corridor</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "Accidentally locked my keys inside the car boot at Select Citywalk. The lockout specialist arrived in 16 minutes and unlocked the door safely without a single scratch!"
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Pooja M." class="author-avatar">
+            <div>
+              <div class="author-name">Pooja Mathur</div>
+              <div class="author-role">Tata Safari • Saket, New Delhi</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="stars-rating">★★★★★</div>
+          <p class="testimonial-quote">
+            "Battery completely drained in the office basement parking. The jumper cable service was super quick and gave me a computerized printout of my alternator health. Highly recommend!"
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Demo Customer" class="author-avatar">
+            <div>
+              <div class="author-name">Demo Customer Two</div>
+              <div class="author-role">Honda City • Demo service area</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Join the Ecosystem / Partner Registration Section -->
+  <section class="section" style="background: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.05) 0%, transparent 60%); padding-top: 2rem;">
+    <div class="container">
+      <div class="section-head">
+        <span style="font-size:0.75rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Join The Network</span>
+        <h2>Everyone is Welcome on Help on Drive</h2>
+        <p>Whether you own a car or run a workshop, find your place in our growing national ecosystem.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem;">
+        
+        <!-- Card 1: Customer -->
+        <div class="form-card" style="border-top: 4px solid var(--primary); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="width:3rem; height:3rem; border-radius:14px; background:#ffedd5; color:#ea580c; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem;">
+              👤
+            </div>
+            <h3 style="font-size:1.25rem; font-weight:900; color:#0f172a; margin-bottom:0.5rem;">For Vehicle Owners</h3>
+            <p style="font-size:0.85rem; color:#64748b; line-height:1.6; margin-bottom:1.25rem;">
+              Register your personal cars, track live roadside mechanics, store service records, and enjoy 15-minute emergency breakdown rescue.
+            </p>
+            <ul style="list-style:none; font-size:0.8rem; color:#475569; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;">
+              <li>✓ Instant Roadside Dispatch</li>
+              <li>✓ Free Highway Guest SOS</li>
+              <li>✓ Upfront Transparent GST Bills</li>
+            </ul>
+          </div>
+          <a href="register.html?role=user" class="btn btn-primary" style="width:100%;">
+            👤 Register as Car Owner →
+          </a>
+        </div>
+
+        <!-- Card 3: Garage & Towing -->
+        <div class="form-card" style="border-top: 4px solid #ea580c; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="width:3rem; height:3rem; border-radius:14px; background:#fef3c7; color:#b45309; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem;">
+              🏢
+            </div>
+            <h3 style="font-size:1.25rem; font-weight:900; color:#0f172a; margin-bottom:0.5rem;">For Garages & Tow Trucks</h3>
+            <p style="font-size:0.85rem; color:#64748b; line-height:1.6; margin-bottom:1.25rem;">
+              List your workshop and mobile tow truck fleet. Get 10+ guaranteed daily breakdown leads on your highway corridor.
+            </p>
+            <ul style="list-style:none; font-size:0.8rem; color:#475569; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;">
+              <li>✓ Instant Breakdown Job Notifications</li>
+              <li>✓ Direct Customer UPI & Cash Payments</li>
+              <li>✓ Free Fleet Dispatch Digital Portal</li>
+            </ul>
+          </div>
+          <a href="register.html?role=provider" class="btn btn-primary" style="width:100%; background:#ea580c; border-color:#ea580c;">
+            🏢 Register Your Garage →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Highway Safety & FAQ Accordion Section -->
+  <section class="section" style="background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-head">
+        <span style="font-size:0.75rem; font-weight:800; color:#dc2626; text-transform:uppercase; letter-spacing:0.06em;">Road Safety & Help</span>
+        <h2>Highway Safety Protocols & FAQs</h2>
+        <p>Essential emergency precautions to protect you and your passengers before assistance arrives.</p>
+      </div>
+
+      <div class="faq-list">
+        
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>⚠️ What should I do immediately when my vehicle breaks down on the highway?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Turn on hazard warning lights immediately. Gently steer vehicle to extreme left shoulder. Exit all passengers from left passenger side doors and stand safely behind the highway crash barrier. Never remain seated inside a stationary car on high-speed expressways.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>🚨 Can I use Highway SOS without creating an account or logging in?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes! Help on Drive features a dedicated Highway Emergency Guest SOS mode. Anyone can click the red SOS HELP button to instantly copy GPS coordinates and direct-dial Police (112), Ambulance (108), or NHAI Expressway Control (1033).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>📐 Where should I place the reflective hazard triangle?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            On high-speed highways and expressways, place your red reflective warning triangle at least 45 to 50 meters (approximately 60 steps) behind your disabled vehicle in the same lane/shoulder to give high-speed vehicles sufficient braking reaction distance.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>🧾 How are service charges and GST invoices handled?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Pricing is 100% transparent and calculated upfront (Base service charge + ₹25/km transit + ₹50 platform fee + 18% GST). Upon service completion, an official printable GST tax invoice is generated automatically. Settle conveniently via UPI, Card, or Cash.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>🔧 Are mechanics and tow truck operators background verified?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Every mechanic and tow truck partner undergoes strict verification including workshop registration checks, Aadhaar KYC, and police background verification before joining our dispatch network.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Call To Action Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Stranded on the Highway Right Now?</h2>
+        <p>Our rapid mobile mechanics and flatbed tow trucks are patrolling near your location 24 hours a day, 7 days a week.</p>
+        
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <a href="assistance.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1rem;">
+            ⚡ Dispatch Nearest Mechanic Now
+          </a>
+          <button onclick="openSOSModal()" class="btn btn-sos" style="padding: 1rem 2rem; font-size: 1rem;">
+            🚨 Highway SOS Emergency
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Multi-Column Professional Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Col 1: Bio -->
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+            <div class="brand-icon" style="width: 2.2rem; height: 2.2rem; font-size: 1rem;">🚗</div>
+            <span style="font-size: 1.25rem; font-weight: 900; color: #fff;">Help on Drive</span>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.5rem;">
+            India's premier digital highway rescue ecosystem, bridging stranded motorists with verified mechanics and flatbed tow trucks in real time.
+          </p>
+          <div style="display: flex; align-items: center; gap: 0.5rem; color: #10b981; font-weight: bold; font-size: 0.75rem;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
+            <span>24/7 National Dispatch Network Active</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Services -->
+        <div class="footer-col">
+          <h4>Vehicle Services</h4>
+          <ul class="footer-links">
+            <li><a href="assistance.html?service=puncture">Tyre Puncture Repair</a></li>
+            <li><a href="assistance.html?service=battery">Battery Jumpstart</a></li>
+            <li><a href="assistance.html?service=towing">Flatbed Tow Truck</a></li>
+            <li><a href="assistance.html?service=lockout">Key Lockout Recovery</a></li>
+            <li><a href="assistance.html?service=repair">Minor On-Spot Repair</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Quick Links -->
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="assistance.html">Roadside Assistance</a></li>
+            <li><a href="tracking.html">Live GPS Radar</a></li>
+            <li><a href="garage.html">My Garage Management</a></li>
+            <li><a href="admin.html">SuperAdmin Console</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Emergency Helplines -->
+        <div class="footer-col">
+          <h4>National Highway Helplines</h4>
+          <ul class="footer-links">
+            <li><a href="tel:112" style="color: #f87171; font-weight: bold;">🚓 Police Emergency: 112</a></li>
+            <li><a href="tel:108" style="color: #f87171; font-weight: bold;">🚑 Medical Ambulance: 108</a></li>
+            <li><a href="tel:1033" style="color: #38bdf8; font-weight: bold;">🛣️ NHAI Expressway: 1033</a></li>
+            <li><a href="tel:1800435737" style="color: #fb923c; font-weight: bold;">📞 Help on Drive: 1800-HOD</a></li>
+          </ul>
+          <div style="margin-top: 1.25rem; font-size: 0.75rem; color: #64748b;">
+            GSTIN: 07AAAAH0000A1Z5 <br>
+            HQ: Demo service area, India
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>Help on Drive</strong> Technologies Private Limited. All rights reserved.
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#" style="color: #64748b; text-decoration: none;">Privacy Policy</a>
+          <a href="#" style="color: #64748b; text-decoration: none;">Terms of Service</a>
+          <a href="#" style="color: #64748b; text-decoration: none;">GST Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
