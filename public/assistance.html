@@ -84,7 +84,7 @@
 
           <div class="form-group">
             <label class="form-label">Breakdown Address / Highway Landmark</label>
-            <input type="text" id="locAddress" class="form-control" value="Hauz Khas Enclave, Outer Ring Road, New Delhi" required>
+            <input type="text" id="locAddress" class="form-control" value="Demo service area, Outer Ring Road, New Delhi" required>
           </div>
 
           <div class="form-group">
@@ -273,8 +273,8 @@
         provider: HOD.USERS.provider,
         location: {
           address: document.getElementById('locAddress').value,
-          lat: 28.5494,
-          lng: 77.2001
+          lat: 0,
+          lng: 0
         },
         problemDescription: document.getElementById('locNotes').value,
         charges: { base, distance, platform, gst, total }
