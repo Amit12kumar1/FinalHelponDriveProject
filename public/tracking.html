@@ -159,10 +159,10 @@
         <img id="partnerImg" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100" style="width:3.5rem; height:3.5rem; border-radius:14px; object-fit:cover; border:2px solid var(--primary);" alt="Partner">
         <div>
           <div style="display:flex; align-items:center; gap:0.35rem;">
-            <h4 id="partnerName" style="font-weight:900; font-size:0.95rem; color:#0f172a;">Manoj Mechanic</h4>
+            <h4 id="partnerName" style="font-weight:900; font-size:0.95rem; color:#0f172a;">Demo Mechanic</h4>
             <span style="color:#059669; font-size:0.75rem;">✓</span>
           </div>
-          <div id="partnerPhone" style="font-size:0.75rem; color:#64748b; font-family:var(--font-mono);">+91 98202 02021</div>
+          <div id="partnerPhone" style="font-size:0.75rem; color:#64748b; font-family:var(--font-mono);">Demo phone</div>
           <div style="font-size:0.7rem; color:#ea580c; font-weight:bold; margin-top:0.2rem;">★ 4.9 Verified Specialist</div>
         </div>
       </div>
@@ -175,13 +175,13 @@
         <div>
           <span style="font-size:0.65rem; color:#94a3b8; font-weight:800; text-transform:uppercase;">Vehicle Under Service</span>
           <h4 id="vehicleName" style="font-weight:900; font-size:0.95rem; color:#0f172a;">Hyundai i20 Asta</h4>
-          <div id="vehicleNumber" style="font-size:0.75rem; color:#ea580c; font-weight:bold; font-family:var(--font-mono);">UP-16-AB-1234</div>
+          <div id="vehicleNumber" style="font-size:0.75rem; color:#ea580c; font-weight:bold; font-family:var(--font-mono);">DEMO-VEHICLE-01</div>
         </div>
       </div>
 
       <!-- Quick Call / Chat -->
       <div class="form-card" style="display:flex; gap:0.75rem; align-items:center; padding:1.25rem;">
-        <button onclick="alert('📞 Calling Manoj Mechanic (+91 98202 02021)...')" class="btn btn-emerald" style="flex:1; padding:0.75rem; font-size:0.8rem;">
+        <button onclick="alert('📞 Calling Demo Mechanic (Demo phone)...')" class="btn btn-emerald" style="flex:1; padding:0.75rem; font-size:0.8rem;">
           📞 Call Partner
         </button>
         <button onclick="alert('💬 Live chat message sent: \'Mechanic is on the way with repair toolkit.\'')" class="btn btn-dark" style="flex:1; padding:0.75rem; font-size:0.8rem;">
@@ -219,13 +219,13 @@
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.75rem; margin-bottom:1.25rem;">
           <div>
             <strong style="color:#0f172a;">Customer Details:</strong>
-            <div id="invCustName">Rahul Sharma</div>
-            <div id="invCustPhone">+91 98765 43210</div>
-            <div id="invVehicle">Vehicle: Hyundai i20 (UP-16-AB-1234)</div>
+            <div id="invCustName">Demo Customer</div>
+            <div id="invCustPhone">Demo phone</div>
+            <div id="invVehicle">Vehicle: Hyundai i20 (DEMO-VEHICLE-01)</div>
           </div>
           <div>
             <strong style="color:#0f172a;">Dispatched Partner:</strong>
-            <div id="invPartnerName">Manoj Mechanic</div>
+            <div id="invPartnerName">Demo Mechanic</div>
             <div>SpeedFix Express Garage</div>
             <div>Payment Mode: UPI Verified</div>
           </div>
@@ -306,7 +306,7 @@
           ⭐ Post-Service Customer Feedback
         </span>
         <h3 style="font-size:1.25rem; font-weight:900; margin-top:0.4rem;">Rate Your Service Partner</h3>
-        <p style="font-size:0.75rem; color:#64748b;">How was your experience with Manoj Mechanic?</p>
+        <p style="font-size:0.75rem; color:#64748b;">How was your experience with Demo Mechanic?</p>
       </div>
 
       <form onsubmit="handleReviewSubmit(event)">
@@ -355,7 +355,7 @@
   <script>
     const STEPS = ['pending', 'accepted', 'on_the_way', 'arrived', 'completed'];
     let activeBooking = null, map = null, userMarker = null, partnerMarker = null, routeLine = null, animTimer = null, selectedRating = 5;
-    let userPos = [28.5494, 77.2001], startPos = [28.5672, 77.2195];
+    let userPos = [0, 0], startPos = [0, 0];
 
     const $ = (id) => document.getElementById(id);
     const pinIcon = (bg, emoji, pulse) => L.divIcon({
@@ -384,7 +384,7 @@
       $('partnerPhone').textContent = partner.phone;
       if (partner.avatar) $('partnerImg').src = partner.avatar;
 
-      userPos = [+(activeBooking.location?.lat || 28.5494), +(activeBooking.location?.lng || 77.2001)];
+      userPos = [+(activeBooking.location?.lat || 0), +(activeBooking.location?.lng || 0)];
       startPos = [+(partner.lat || userPos[0] + 0.018), +(partner.lng || userPos[1] + 0.02)];
       if (haversineKm(userPos, startPos) < 0.3) startPos = [userPos[0] + 0.018, userPos[1] + 0.022];
 
