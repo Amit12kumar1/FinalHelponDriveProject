@@ -125,7 +125,7 @@
           </div>
           <div>
             <strong style="color:#0f172a;">Service Provider:</strong>
-            <div id="invPartnerName">Manoj Mechanic</div>
+            <div id="invPartnerName">Demo Mechanic</div>
             <div>SpeedFix Express Garage</div>
             <div id="invPayMode">Payment Mode: UPI Confirmed</div>
           </div>
@@ -242,7 +242,7 @@
       document.getElementById('invServiceName').textContent = b.serviceType;
       document.getElementById('invVehicle').textContent = `Vehicle: ${b.vehicle?.brand} ${b.vehicle?.model} (${b.vehicle?.number})`;
       
-      const partner = b.provider || b.driver || { name: 'Manoj Mechanic' };
+      const partner = b.provider || b.driver || { name: 'Demo Mechanic' };
       document.getElementById('invPartnerName').textContent = partner.name;
       document.getElementById('invPayMode').textContent = `Payment Mode: ${b.paymentMethod || 'UPI Confirmed'}`;
 
