@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live GPS Dispatch Tracking - Help on Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Lucide & Confetti CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🚗</div>
+        <span>Help on Drive</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link ">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link ">Dashboard</a></li>
+        <li><a href="assistance.html" class="nav-link ">Roadside Assistance</a></li>
+        <li><a href="tracking.html" class="nav-link active">Live Tracking</a></li>
+        <li><a href="history.html" class="nav-link ">History & Billing</a></li>
+        <li><a href="register.html" class="nav-link ">Register / Join</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <!-- Tracking Container -->
+  <div class="container" style="padding-top:2rem; padding-bottom:4rem;">
+    
+    <!-- Title Header -->
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+      <div>
+        <div style="display:flex; align-items:center; gap:0.4rem;">
+          <span style="width:8px; height:8px; border-radius:50%; background:#10b981; animation:pulse-red 2s infinite;"></span>
+          <span style="font-size:0.75rem; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.05em;">Live Active Dispatch Telemetry</span>
+        </div>
+        <h1 id="trackTitle" style="font-size:1.85rem; font-weight:900; color:#0f172a; margin-top:0.25rem;">
+          Roadside Assistance (Puncture Repair)
+        </h1>
+        <p id="trackRef" style="font-size:0.75rem; color:#64748b; font-family:var(--font-mono);">
+          Incident Reference: HOD-RSA-8821
+        </p>
+      </div>
+
+      <!-- Action Buttons Header -->
+      <div id="completedActions" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <!-- Injected if completed: Invoice, Pay, Rate -->
+      </div>
+    </div>
+
+    <!-- Post-Service Feedback Banner (Appears on completed) -->
+    <div id="feedbackBanner" style="display:none; background:linear-gradient(135deg, #022c22 0%, #0f172a 100%); border:1px solid #10b981; border-radius:var(--radius-xl); padding:1.5rem; color:#fff; margin-bottom:1.5rem; box-shadow:var(--shadow-lg);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <div style="width:3.25rem; height:3.25rem; border-radius:14px; background:rgba(245, 158, 11, 0.2); border:1px solid #f59e0b; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+            ⭐
+          </div>
+          <div>
+            <span style="background:rgba(16, 185, 129, 0.2); color:#6ee7b7; padding:0.15rem 0.5rem; border-radius:9999px; font-size:0.65rem; font-weight:800; border:1px solid rgba(16, 185, 129, 0.3);">
+              ✓ SERVICE COMPLETED SUCCESSFULLY
+            </span>
+            <h3 style="font-size:1.15rem; font-weight:800; margin-top:0.25rem;">How was your vehicle breakdown service?</h3>
+            <p style="font-size:0.75rem; color:#cbd5e1;">Please leave your valuable rating and feedback for the assigned partner.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.5rem;">
+          <button onclick="openReviewModal()" class="btn btn-primary" style="background:#f59e0b; border-color:#f59e0b; color:#0f172a; font-weight:800;">
+            ⭐ Leave Feedback & Rating
+          </button>
+          <button onclick="openInvoiceModal()" class="btn btn-outline" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2);">
+            📄 Tax Invoice
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⚡ Live Dispatch Lifecycle Simulator Bar -->
+    <div class="simulator-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <span style="background:rgba(99, 102, 241, 0.25); color:#a5b4fc; padding:0.2rem 0.6rem; border-radius:9999px; font-size:0.7rem; font-weight:800; border:1px solid rgba(165, 180, 252, 0.3);">
+            ⚡ VIVA & DEMO DISPATCH SIMULATOR
+          </span>
+          <h4 style="font-size:1rem; font-weight:800; margin-top:0.35rem;">Interactive Lifecycle Stepper</h4>
+          <p style="font-size:0.75rem; color:#cbd5e1;">Click any stage below to simulate status advance without needing 2 separate phones:</p>
+        </div>
+
+        <div class="simulator-btns">
+          <button id="simBtn_pending" class="sim-btn" onclick="simulateStatus('pending')">1. Pending</button>
+          <button id="simBtn_accepted" class="sim-btn" onclick="simulateStatus('accepted')">2. Accepted</button>
+          <button id="simBtn_on_the_way" class="sim-btn" onclick="simulateStatus('on_the_way')">3. On The Way</button>
+          <button id="simBtn_arrived" class="sim-btn" onclick="simulateStatus('arrived')">4. Arrived</button>
+          <button id="simBtn_completed" class="sim-btn" onclick="simulateStatus('completed')" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; font-weight:800; border:none;">
+            🏁 Fast Finish & Test Feedback
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stepper Track -->
+    <div style="background:#fff; border-radius:var(--radius-xl); padding:1.5rem; border:1px solid #e2e8f0; margin-bottom:1.5rem; box-shadow:var(--shadow-sm);">
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:800; color:#64748b; margin-bottom:0.5rem;">
+        <span>Service Progression</span>
+        <span id="currentStatusBadge" style="color:var(--primary); text-transform:uppercase;">On The Way</span>
+      </div>
+
+      <div class="stepper-track">
+        <div id="stepNode1" class="step-node completed">
+          <div class="step-circle">1</div>
+          <span class="step-label">Pending</span>
+        </div>
+        <div id="stepNode2" class="step-node completed">
+          <div class="step-circle">2</div>
+          <span class="step-label">Accepted</span>
+        </div>
+        <div id="stepNode3" class="step-node active">
+          <div class="step-circle">3</div>
+          <span class="step-label">On The Way</span>
+        </div>
+        <div id="stepNode4" class="step-node">
+          <div class="step-circle">4</div>
+          <span class="step-label">Arrived</span>
+        </div>
+        <div id="stepNode5" class="step-node">
+          <div class="step-circle">5</div>
+          <span class="step-label">Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaflet GPS Map Container -->
+    <div style="position:relative; margin-bottom:1.5rem;">
+      <div id="map"></div>
+      
+      <!-- ETA Floating Card -->
+      <div style="position:absolute; bottom:1.25rem; left:1.25rem; z-index:500; background:rgba(15, 23, 42, 0.92); backdrop-filter:blur(6px); color:#fff; border-radius:16px; padding:0.85rem 1.25rem; border:1px solid rgba(255,255,255,0.15); box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+        <div style="font-size:0.65rem; color:#94a3b8; font-weight:800; text-transform:uppercase;">Live Transit ETA</div>
+        <div id="etaValue" style="font-size:1.25rem; font-weight:900; color:#f97316;">12 Mins <span style="font-size:0.75rem; color:#cbd5e1; font-weight:normal;">(3.1 km away)</span></div>
+      </div>
+    </div>
+
+    <!-- Partner & Vehicle Info Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+      
+      <!-- Partner Card -->
+      <div class="form-card" style="display:flex; align-items:center; gap:1rem; padding:1.25rem;">
+        <img id="partnerImg" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100" style="width:3.5rem; height:3.5rem; border-radius:14px; object-fit:cover; border:2px solid var(--primary);" alt="Partner">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.35rem;">
+            <h4 id="partnerName" style="font-weight:900; font-size:0.95rem; color:#0f172a;">Manoj Mechanic</h4>
+            <span style="color:#059669; font-size:0.75rem;">✓</span>
+          </div>
+          <div id="partnerPhone" style="font-size:0.75rem; color:#64748b; font-family:var(--font-mono);">+91 98202 02021</div>
+          <div style="font-size:0.7rem; color:#ea580c; font-weight:bold; margin-top:0.2rem;">★ 4.9 Verified Specialist</div>
+        </div>
+      </div>
+
+      <!-- Vehicle Card -->
+      <div class="form-card" style="display:flex; align-items:center; gap:1rem; padding:1.25rem;">
+        <div style="width:3.5rem; height:3.5rem; border-radius:14px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+          🚗
+        </div>
+        <div>
+          <span style="font-size:0.65rem; color:#94a3b8; font-weight:800; text-transform:uppercase;">Vehicle Under Service</span>
+          <h4 id="vehicleName" style="font-weight:900; font-size:0.95rem; color:#0f172a;">Hyundai i20 Asta</h4>
+          <div id="vehicleNumber" style="font-size:0.75rem; color:#ea580c; font-weight:bold; font-family:var(--font-mono);">UP-16-AB-1234</div>
+        </div>
+      </div>
+
+      <!-- Quick Call / Chat -->
+      <div class="form-card" style="display:flex; gap:0.75rem; align-items:center; padding:1.25rem;">
+        <button onclick="alert('📞 Calling Manoj Mechanic (+91 98202 02021)...')" class="btn btn-emerald" style="flex:1; padding:0.75rem; font-size:0.8rem;">
+          📞 Call Partner
+        </button>
+        <button onclick="alert('💬 Live chat message sent: \'Mechanic is on the way with repair toolkit.\'')" class="btn btn-dark" style="flex:1; padding:0.75rem; font-size:0.8rem;">
+          💬 Live Chat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: INVOICE, PAYMENT, FEEDBACK -->
+  <!-- ===================================================================== -->
+
+  <!-- Printable GST Invoice Modal -->
+  <div id="invoiceModalOverlay" class="modal-overlay">
+    <div class="modal-card" style="max-width:580px;">
+      <button class="modal-close" onclick="closeInvoiceModal()">✕</button>
+
+      <div id="invoicePrintArea">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:1rem; margin-bottom:1.25rem;">
+          <div>
+            <div style="font-size:1.25rem; font-weight:900; color:#0f172a; display:flex; align-items:center; gap:0.35rem;">
+              🚗 Help on Drive
+            </div>
+            <div style="font-size:0.7rem; color:#64748b;">Emergency Roadside Assistance Services</div>
+            <div style="font-size:0.7rem; color:#64748b;">GSTIN: 07AAAAH0000A1Z5</div>
+          </div>
+          <div style="text-align:right;">
+            <span style="background:#0f172a; color:#fff; font-size:0.65rem; font-weight:bold; padding:0.2rem 0.5rem; border-radius:4px;">TAX INVOICE</span>
+            <div id="invNumber" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:bold; margin-top:0.25rem;">INV-882190</div>
+            <div id="invDate" style="font-size:0.7rem; color:#64748b;">18 Nov 2026</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.75rem; margin-bottom:1.25rem;">
+          <div>
+            <strong style="color:#0f172a;">Customer Details:</strong>
+            <div id="invCustName">Rahul Sharma</div>
+            <div id="invCustPhone">+91 98765 43210</div>
+            <div id="invVehicle">Vehicle: Hyundai i20 (UP-16-AB-1234)</div>
+          </div>
+          <div>
+            <strong style="color:#0f172a;">Dispatched Partner:</strong>
+            <div id="invPartnerName">Manoj Mechanic</div>
+            <div>SpeedFix Express Garage</div>
+            <div>Payment Mode: UPI Verified</div>
+          </div>
+        </div>
+
+        <table style="width:100%; border-collapse:collapse; font-size:0.75rem; margin-bottom:1.25rem;">
+          <thead>
+            <tr style="background:#f1f5f9; text-align:left; border-bottom:1px solid #cbd5e1;">
+              <th style="padding:0.5rem;">Service Particulars</th>
+              <th style="padding:0.5rem; text-align:right;">Amount (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td id="invServiceName" style="padding:0.5rem;">Flat Tyre / Puncture Repair</td>
+              <td id="invBaseAmt" style="padding:0.5rem; text-align:right;">₹199.00</td>
+            </tr>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:0.5rem;">Highway Mobile Mechanic Transit</td>
+              <td style="padding:0.5rem; text-align:right;">₹105.00</td>
+            </tr>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:0.5rem;">Technology & Platform Fee</td>
+              <td style="padding:0.5rem; text-align:right;">₹50.00</td>
+            </tr>
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:0.5rem;">GST (18% SGST+CGST)</td>
+              <td id="invTaxAmt" style="padding:0.5rem; text-align:right;">₹63.00</td>
+            </tr>
+            <tr style="font-weight:900; font-size:0.9rem; background:#f8fafc;">
+              <td style="padding:0.6rem;">Total Amount Paid:</td>
+              <td id="invTotalAmt" style="padding:0.6rem; text-align:right; color:#0f172a;">₹417.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+        <button onclick="window.print()" class="btn btn-dark btn-sm">🖨️ Print Tax Invoice</button>
+        <button onclick="closeInvoiceModal()" class="btn btn-outline btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settle Payment Modal -->
+  <div id="payModalOverlay" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closePayModal()">✕</button>
+
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.25rem;">💳</div>
+        <h3 style="font-size:1.25rem; font-weight:900;">Settle Service Payment</h3>
+        <p style="font-size:0.8rem; color:#64748b;">Instant digital settlement or cash payment confirmation.</p>
+        <div id="payAmtBig" style="font-size:2rem; font-weight:900; color:var(--primary); margin-top:0.5rem;">₹417</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+        <button onclick="confirmPayment('UPI QR')" class="selectable-box active" style="text-align:center; padding:0.75rem;">
+          <strong style="color:#0f172a;">⚡ Instant UPI (GPay / PhonePe / Paytm)</strong>
+        </button>
+        <button onclick="confirmPayment('Debit/Credit Card')" class="selectable-box" style="text-align:center; padding:0.75rem;">
+          <strong style="color:#0f172a;">💳 Debit / Credit Card (POS Terminal)</strong>
+        </button>
+        <button onclick="confirmPayment('Cash to Partner')" class="selectable-box" style="text-align:center; padding:0.75rem;">
+          <strong style="color:#0f172a;">💵 Cash Directly to Mechanic</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Star Partner Feedback Modal -->
+  <div id="reviewModalOverlay" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeReviewModal()">✕</button>
+
+      <div style="text-align:center; margin-bottom:1.25rem;">
+        <span style="background:#fffbeb; color:#b45309; padding:0.2rem 0.6rem; border-radius:9999px; font-size:0.7rem; font-weight:bold; border:1px solid #fde68a;">
+          ⭐ Post-Service Customer Feedback
+        </span>
+        <h3 style="font-size:1.25rem; font-weight:900; margin-top:0.4rem;">Rate Your Service Partner</h3>
+        <p style="font-size:0.75rem; color:#64748b;">How was your experience with Manoj Mechanic?</p>
+      </div>
+
+      <form onsubmit="handleReviewSubmit(event)">
+        <!-- Stars -->
+        <div style="display:flex; justify-content:center; gap:0.5rem; font-size:2rem; margin-bottom:1rem; cursor:pointer;" id="starsRow">
+          <span onclick="setStars(1)">★</span>
+          <span onclick="setStars(2)">★</span>
+          <span onclick="setStars(3)">★</span>
+          <span onclick="setStars(4)">★</span>
+          <span onclick="setStars(5)" style="color:#f59e0b;">★</span>
+        </div>
+
+        <!-- 1-Tap Quick Tags -->
+        <div style="margin-bottom:1rem;">
+          <label class="form-label">1-Tap Praise Tags:</label>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button type="button" onclick="addTag('⚡ Rapid 15-Min Arrival')" class="btn btn-outline btn-sm">+ ⚡ Rapid 15-Min Arrival</button>
+            <button type="button" onclick="addTag('🔧 Professional Fix')" class="btn btn-outline btn-sm">+ 🔧 Professional Fix</button>
+            <button type="button" onclick="addTag('💯 Transparent Fair Pricing')" class="btn btn-outline btn-sm">+ 💯 Transparent Fair Pricing</button>
+            <button type="button" onclick="addTag('🤝 Very Courteous')" class="btn btn-outline btn-sm">+ 🤝 Very Courteous</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Comments</label>
+          <textarea id="reviewText" rows="3" class="form-control" placeholder="Share your experience with other vehicle owners..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem; font-size:0.9rem; background:#f59e0b; border-color:#f59e0b; color:#0f172a; font-weight:800;">
+          ⭐ Submit Service Feedback
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="color:#fff; font-weight:bold;">Help on Drive</span>
+      <span style="font-size:0.8rem; color:#64748b;">Standalone Edition</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const STEPS = ['pending', 'accepted', 'on_the_way', 'arrived', 'completed'];
+    let activeBooking = null, map = null, userMarker = null, partnerMarker = null, routeLine = null, animTimer = null, selectedRating = 5;
+    let userPos = [28.5494, 77.2001], startPos = [28.5672, 77.2195];
+
+    const $ = (id) => document.getElementById(id);
+    const pinIcon = (bg, emoji, pulse) => L.divIcon({
+      className: 'hod-pin',
+      html: `<div style="background:${bg};color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);${pulse ? 'animation:pulse-red 2s infinite;' : ''}">${emoji}</div>`,
+      iconSize: [36, 36], iconAnchor: [18, 18]
+    });
+
+    function haversineKm(a, b) {
+      const toRad = (x) => x * Math.PI / 180, dLat = toRad(b[0] - a[0]), dLng = toRad(b[1] - a[1]);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLng / 2) ** 2;
+      return +(6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h))).toFixed(1);
+    }
+
+    async function initTracking() {
+      await HOD.ready;
+      activeBooking = HOD.getActiveBooking();
+      if (!activeBooking) { location.href = 'index.html'; return; }
+
+      const partner = activeBooking.provider || HOD.USERS.provider;
+      $('trackTitle').textContent = `${activeBooking.serviceType} for ${activeBooking.vehicle?.brand || ''} ${activeBooking.vehicle?.model || ''}`;
+      $('trackRef').textContent = 'Incident Reference: ' + activeBooking.id;
+      $('vehicleName').textContent = `${activeBooking.vehicle?.brand || ''} ${activeBooking.vehicle?.model || ''}`;
+      $('vehicleNumber').textContent = activeBooking.vehicle?.number || '';
+      $('partnerName').textContent = partner.name;
+      $('partnerPhone').textContent = partner.phone;
+      if (partner.avatar) $('partnerImg').src = partner.avatar;
+
+      userPos = [+(activeBooking.location?.lat || 28.5494), +(activeBooking.location?.lng || 77.2001)];
+      startPos = [+(partner.lat || userPos[0] + 0.018), +(partner.lng || userPos[1] + 0.02)];
+      if (haversineKm(userPos, startPos) < 0.3) startPos = [userPos[0] + 0.018, userPos[1] + 0.022];
+
+      initMap();
+      renderStatusUI();
+    }
+
+    function initMap() {
+      const box = $('map');
+      if (typeof L === 'undefined') {
+        box.innerHTML = `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f1f5f9;color:#0f172a;text-align:center;padding:1.5rem;">
+          <strong>Live Map Unavailable (Offline)</strong>
+          <p style="font-size:0.85rem;color:#475569;margin-top:0.4rem;">GPS Pin: ${userPos[0].toFixed(4)}, ${userPos[1].toFixed(4)} • Check internet to load map tiles.</p>
+        </div>`;
+        return;
+      }
+      if (map) { map.remove(); map = null; }
+      map = L.map('map', { scrollWheelZoom: false }).setView(userPos, 13);
+
+      // Primary: CARTO Voyager tiles, automatic fallback: OpenStreetMap
+      let usedFallback = false;
+      const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '© OpenStreetMap © CARTO' }).addTo(map);
+      tiles.on('tileerror', () => {
+        if (!usedFallback) {
+          usedFallback = true;
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+        }
+      });
+
+      userMarker = L.marker(userPos, { icon: pinIcon('#059669', '📍', false) }).addTo(map).bindPopup('<strong>Your Location</strong><br>' + (activeBooking.location?.address || 'Breakdown Spot'));
+      partnerMarker = L.marker(startPos, { icon: pinIcon('#ea580c', '🚗', true) }).addTo(map).bindPopup('<strong>' + (activeBooking.provider?.name || 'Mechanic') + '</strong><br>' + (activeBooking.provider?.company || 'En-route'));
+      routeLine = L.polyline([startPos, userPos], { color: '#f97316', weight: 4, dashArray: '8,8' }).addTo(map);
+
+      map.fitBounds([startPos, userPos], { padding: [55, 55], maxZoom: 14 });
+      setTimeout(() => map?.invalidateSize(), 200);
+    }
+
+    function syncMapToStatus(st) {
+      if (animTimer) { clearInterval(animTimer); animTimer = null; }
+      const km = haversineKm(startPos, userPos), etaEl = $('etaValue');
+
+      if (st === 'arrived' || st === 'completed') {
+        if (partnerMarker && map) { partnerMarker.setLatLng(userPos); if (routeLine) map.removeLayer(routeLine); routeLine = null; map.setView(userPos, 15); }
+        etaEl.innerHTML = st === 'completed' ? 'Completed <span style="font-size:0.75rem;color:#6ee7b7;font-weight:normal;">(Service done)</span>' : 'Arrived <span style="font-size:0.75rem;color:#6ee7b7;font-weight:normal;">(At your location)</span>';
+        return;
+      }
+
+      if (map && partnerMarker) {
+        partnerMarker.setLatLng(startPos);
+        if (!routeLine) routeLine = L.polyline([startPos, userPos], { color: '#f97316', weight: 4, dashArray: '8,8' }).addTo(map);
+        else routeLine.setLatLngs([startPos, userPos]);
+        map.fitBounds([startPos, userPos], { padding: [55, 55], maxZoom: 14 });
+      }
+
+      if (st === 'on_the_way') {
+        let p = 0;
+        const step = () => {
+          p = p >= 0.85 ? 0 : p + 0.03;
+          const pos = [startPos[0] + (userPos[0] - startPos[0]) * p, startPos[1] + (userPos[1] - startPos[1]) * p];
+          const rem = Math.max(0.2, haversineKm(pos, userPos));
+          if (partnerMarker) partnerMarker.setLatLng(pos);
+          if (routeLine) routeLine.setLatLngs([pos, userPos]);
+          etaEl.innerHTML = `${Math.max(1, Math.round(rem * 3.5))} Mins <span style="font-size:0.75rem;color:#cbd5e1;font-weight:normal;">(${rem} km away)</span>`;
+        };
+        step();
+        animTimer = setInterval(step, 1000);
+      } else {
+        const mins = st === 'accepted' ? Math.max(5, Math.round(km * 4)) : Math.max(8, Math.round(km * 4.5));
+        etaEl.innerHTML = `${mins} Mins <span style="font-size:0.75rem;color:#cbd5e1;font-weight:normal;">(${km} km away)</span>`;
+      }
+    }
+
+    function renderStatusUI() {
+      const st = activeBooking.status || 'pending', idx = STEPS.indexOf(st);
+      $('currentStatusBadge').textContent = st.replace(/_/g, ' ');
+      STEPS.forEach((step, i) => {
+        const node = $('stepNode' + (i + 1)), btn = $('simBtn_' + step);
+        if (node) node.className = 'step-node' + (i < idx || (i === idx && st === 'completed') ? ' completed' : i === idx ? ' active' : '');
+        if (btn) btn.classList.toggle('active', step === st);
+      });
+      const done = st === 'completed';
+      $('feedbackBanner').style.display = done ? 'block' : 'none';
+      $('completedActions').innerHTML = done ? `
+        <button onclick="openInvoiceModal()" class="btn btn-dark btn-sm">📄 GST Tax Invoice</button>
+        <button onclick="openPayModal()" class="btn btn-emerald btn-sm">💳 Settle Payment (₹${activeBooking.charges?.total || 418})</button>
+        <button onclick="openReviewModal()" class="btn btn-primary btn-sm" style="background:#f59e0b;border-color:#f59e0b;color:#0f172a;font-weight:800;">⭐ Rate Partner</button>` : '';
+      syncMapToStatus(st);
+    }
+
+    function simulateStatus(newStatus) {
+      activeBooking = HOD.updateBookingStatus(activeBooking.id, newStatus);
+      renderStatusUI();
+      if (newStatus === 'completed' && typeof confetti === 'function') confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
+    }
+
+    function openInvoiceModal() {
+      const c = activeBooking.charges || {};
+      $('invNumber').textContent = 'INV-' + activeBooking.id.replace(/\D/g, '');
+      $('invDate').textContent = new Date().toLocaleDateString();
+      $('invServiceName').textContent = activeBooking.serviceType;
+      $('invBaseAmt').textContent = '₹' + (c.base || 199) + '.00';
+      $('invTaxAmt').textContent = '₹' + (c.gst || 64) + '.00';
+      $('invTotalAmt').textContent = '₹' + (c.total || 418) + '.00';
+      $('invoiceModalOverlay').classList.add('open');
+    }
+    const closeInvoiceModal = () => $('invoiceModalOverlay').classList.remove('open');
+    const openPayModal = () => { $('payAmtBig').textContent = '₹' + (activeBooking.charges?.total || 418); $('payModalOverlay').classList.add('open'); };
+    const closePayModal = () => $('payModalOverlay').classList.remove('open');
+    function confirmPayment(mode) {
+      HOD.updatePaymentStatus(activeBooking.id, 'paid', mode.includes('Card') ? 'Card' : mode.includes('Cash') ? 'Cash' : 'UPI');
+      closePayModal();
+      if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.5 } });
+      alert(`✅ Payment of ₹${activeBooking.charges?.total || 418} settled via ${mode}!`);
+      openInvoiceModal();
+    }
+    const openReviewModal = () => $('reviewModalOverlay').classList.add('open');
+    const closeReviewModal = () => $('reviewModalOverlay').classList.remove('open');
+    const setStars = (n) => { selectedRating = n; document.querySelectorAll('#starsRow span').forEach((s, i) => s.style.color = i < n ? '#f59e0b' : '#cbd5e1'); };
+    const addTag = (tag) => { const t = $('reviewText'); t.value = t.value ? `${t.value} • ${tag}` : tag; };
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      HOD.addReview({ bookingId: activeBooking.id, rating: selectedRating, comment: $('reviewText').value || 'Excellent, fast service!' });
+      closeReviewModal();
+      if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+      alert('⭐ Thank you for your feedback!');
+    }
+    window.addEventListener('load', initTracking);
+  </script>
+</body>
+</html>
