@@ -242,7 +242,7 @@
     }
 
     async function simulateSOSIncoming() {
-      await HOD.triggerSOSAsync(28.4595, 77.0266, 'Delhi-Jaipur Expressway (NH-48), Gurugram');
+      await HOD.triggerSOSAsync(0, 0, 'Demo service area');
       await HOD.syncFromServer();
       renderAdminDashboard();
       if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.5 } });
